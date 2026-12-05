@@ -1,6 +1,23 @@
-# ReconX 
+<div align="center">
 
-**A passive-first, plugin-based OSINT and red-team reconnaissance CLI** for authorized security engagements. ReconX focuses on high-fidelity findings, clear provenance, concurrent collection, conservative independent verification, OPSEC proxy routing, and unified multi-format reports—not noisy, unverified dumps.
+<img src="assets/reconx-banner.png" alt="ReconX — Find the signal. Map the surface." width="100%">
+
+# RECONX
+
+### OSINT / RED-TEAM RECONNAISSANCE
+
+**Find the signal. Map the surface.**
+
+[![Python](https://img.shields.io/badge/Python-3.8%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+[![License](https://img.shields.io/badge/License-MIT-9ACD32?style=flat-square)](LICENSE)
+[![Focus](https://img.shields.io/badge/Focus-OSINT%20%7C%20Red%20Team-00D8F0?style=flat-square)](#)
+[![Approach](https://img.shields.io/badge/Approach-Passive--First-9ACD32?style=flat-square)](#)
+
+**A passive-first, plugin-based OSINT and red-team reconnaissance CLI for authorized security engagements.**
+
+ReconX focuses on high-fidelity findings, clear provenance, concurrent collection, conservative independent verification, OPSEC proxy routing, and unified multi-format reporting—not noisy, unverified dumps.
+
+</div>
 
 ---
 
@@ -24,7 +41,7 @@
 
 ## Installation (Kali / Linux)
 
-```bash
+````
 cd ReconX
 python3 -m venv .venv
 source .venv/bin/activate
@@ -69,16 +86,18 @@ reconx domain example.com -f all
 
 # 11. Send scan completion alerts to Discord or Slack
 reconx domain example.com --webhook https://discord.com/api/webhooks/...
-```
+````
 
 ---
 
 ## Interactive Web GUI (`reconx serve`)
 
 ReconX features a built-in dark-themed cyber dashboard:
-```bash
+
+```
 reconx serve --port 8080
 ```
+
 - **Web Dashboard**: Access at `http://127.0.0.1:8080` in any browser.
 - **Interactive Scans**: Launch domain, username, or person scans directly from the UI.
 - **Live Console Streaming**: Monitor background scan execution and worker status in real time.
@@ -90,13 +109,16 @@ reconx serve --port 8080
 ## Usage & Commands Reference
 
 ### 1. Readiness & Tool Check
+
 Inspect available Python dependencies, external binaries (`subfinder`, `amass`, `sherlock`, `exiftool`), proxy configuration, and API provider status:
-```bash
+
+```
 reconx check
 ```
 
 ### 2. Domain Attack Surface Recon
-```bash
+
+```
 # 1. Standard passive domain recon (CRT.sh, DNS, RDAP/WHOIS, Wayback CDX, BGPView, M365 Tenant, SEG/DMARC)
 reconx domain example.com
 
@@ -135,8 +157,10 @@ reconx domain example.com --deep --active --vhosts --ptr-sweep --takeovers --buc
 ```
 
 ### 3. Real-Time Certificate Monitoring (CertStream)
+
 Stream Certificate Transparency logs in real time to catch newly issued certificates and staging domains as they are stood up:
-```bash
+
+```
 # Watch continuously until interrupted (Ctrl+C)
 reconx watch example.com
 
@@ -151,8 +175,10 @@ reconx watch example.com --proxy socks5://127.0.0.1:9050
 ```
 
 ### 4. Username Recon & Breach Intelligence
+
 Combines Sherlock, WhatsMyName, and native sites with conservative independent verification and HaveIBeenPwned breach lookups:
-```bash
+
+```
 # Standard username lookup
 reconx username targetuser
 
@@ -164,8 +190,10 @@ reconx username targetuser --no-cache
 ```
 
 ### 5. Filtered Person Search
+
 Search public web results with strict name matching and required/excluded filters:
-```bash
+
+```
 # Search with required location and organization
 reconx person "Jane Example" --location "Patna, India" --organization "Example Labs"
 
@@ -181,45 +209,45 @@ reconx person "Jane Example" --location "Patna, India" \
 
 Reports are saved in `recon_output/<mode>_<target>_<timestamp>/`:
 
-| File | Format | Description |
-|---|---|---|
-| **`report.html`** | HTML5 | **Interactive single-page dashboard** with dark cyber theme, KPI cards, and tabbed tables |
-| **`REPORT.md`** | Markdown | Executive report with WHOIS lifecycle dates, DNS records, JS endpoints, and findings |
-| **`findings.json`** | JSON | Complete structured machine-readable dataset with provenance |
-| **`js_endpoints.txt`** | Text | Line-separated endpoints extracted from JS and historical archives |
-| **`js_endpoints.csv`** | CSV | Tabular endpoints with parent source mapping (`url`, `js_source`, `source`) |
-| **`js_endpoints.json`** | JSON | Structured JS endpoint dataset |
-| **`subdomains.txt`** | Text | Discovered subdomains for downstream tools (`httpx`, `nuclei`, `ffuf`) |
-| **`subdomains.csv`** | CSV | Subdomains with source attribution and evidence |
-| **`dns_records.txt`** | Text | Tab-separated DNS records by type (`A`, `AAAA`, `MX`, `NS`, `SOA`, `TXT`, `DMARC`) |
-| **`dns_records.csv`** | CSV | Tabular DNS records with record type and source |
-| **`vhosts.txt`** | Text | Virtual host candidates with status code and title |
-| **`vhosts.csv`** | CSV | Tabular virtual host candidates with confidence ratings |
-| **`historical_urls.txt`** | Text | Archived Wayback URLs |
-| **`historical_urls.csv`** | CSV | Tabular historical URLs with interest flags |
-| **`interesting_historical_urls.txt`** | Text | High-risk pattern matches (`.env`, `.bak`, `.sql`, config files) |
-| **`documents.csv`** | CSV | Harvested document metadata (`filename`, `author`, `creator`, `title`, `url`) |
-| **`ptr_records.csv`** | CSV | Reverse DNS sweep mappings (`ip`, `hostname`, `source`) |
-| **`whois.json`** | JSON | Modern ICANN RDAP registration record |
-| **`m365.json`** | JSON | Microsoft 365 / Entra ID tenant GUID, namespace type, and ADFS federation details |
-| **`email_security.json`** | JSON | Inbound Email Security Gateway (SEG) classification and DMARC/SPF spoofing assessment |
-| **`gateways.csv`** | CSV | Tabular discovered perimeter gateways and VPN portals (`host`, `vendor`, `product`, `url`) |
-| **`gateways.txt`** | Text | Tab-separated list of identified perimeter remote access portals |
-| **`takeovers.csv`** | CSV | Dangling CNAME subdomain takeover audit results (`subdomain`, `cname`, `provider`, `status`) |
-| **`takeovers.txt`** | Text | Tab-separated identified takeover candidates |
-| **`cloud_buckets.csv`** | CSV | Discovered cloud storage buckets across AWS, Azure, GCP with access status |
-| **`cloud_buckets.txt`** | Text | Tab-separated discovered cloud buckets and URLs |
-| **`services.csv`** | CSV | Tabular discovered network services and open ports (`ip`, `port`, `service`, `product`, `org`, `source`) |
-| **`services.txt`** | Text | Tab-separated network services and port list (`ip:port\tservice\torg\tsource`) |
-| **`services.json`** | JSON | Structured network service and port discovery dataset |
-| **`certificates.csv`** | CSV | Tabular live TLS certificates and Certificate Transparency history (`common_name`, `issuer`, `valid_to`, `status`, `sans`) |
-| **`certificates.txt`** | Text | Tab-separated certificate list (`common_name\tissuer\tvalid_to\tsource`) |
-| **`certificates.json`** | JSON | Full structured dataset of live TLS certificate and CT log records |
-| **`security_headers.csv`** | CSV | HTTP security header audit results with hygiene grades and defense scores |
-| **`security_headers.txt`** | Text | Tab-separated security header hygiene grades and defense scores |
-| **`username_profiles.csv`** | CSV | Verified social and developer profiles (`platform`, `url`, `status`) |
-| **`breaches.csv`** | CSV | HaveIBeenPwned compromised accounts and exposed data classes |
-| **`source_status.json`** | JSON | Status, latency, and item counts for each data provider |
+| **File**                              | **Format** | **Description**                                                                                                            |
+| ------------------------------------- | ---------- | -------------------------------------------------------------------------------------------------------------------------- |
+| **`report.html`**                     | HTML5      | **Interactive single-page dashboard** with dark cyber theme, KPI cards, and tabbed tables                                  |
+| **`REPORT.md`**                       | Markdown   | Executive report with WHOIS lifecycle dates, DNS records, JS endpoints, and findings                                       |
+| **`findings.json`**                   | JSON       | Complete structured machine-readable dataset with provenance                                                               |
+| **`js_endpoints.txt`**                | Text       | Line-separated endpoints extracted from JS and historical archives                                                         |
+| **`js_endpoints.csv`**                | CSV        | Tabular endpoints with parent source mapping (`url`, `js_source`, `source`)                                                |
+| **`js_endpoints.json`**               | JSON       | Structured JS endpoint dataset                                                                                             |
+| **`subdomains.txt`**                  | Text       | Discovered subdomains for downstream tools (`httpx`, `nuclei`, `ffuf`)                                                     |
+| **`subdomains.csv`**                  | CSV        | Subdomains with source attribution and evidence                                                                            |
+| **`dns_records.txt`**                 | Text       | Tab-separated DNS records by type (`A`, `AAAA`, `MX`, `NS`, `SOA`, `TXT`, `DMARC`)                                         |
+| **`dns_records.csv`**                 | CSV        | Tabular DNS records with record type and source                                                                            |
+| **`vhosts.txt`**                      | Text       | Virtual host candidates with status code and title                                                                         |
+| **`vhosts.csv`**                      | CSV        | Tabular virtual host candidates with confidence ratings                                                                    |
+| **`historical_urls.txt`**             | Text       | Archived Wayback URLs                                                                                                      |
+| **`historical_urls.csv`**             | CSV        | Tabular historical URLs with interest flags                                                                                |
+| **`interesting_historical_urls.txt`** | Text       | High-risk pattern matches (`.env`, `.bak`, `.sql`, config files)                                                           |
+| **`documents.csv`**                   | CSV        | Harvested document metadata (`filename`, `author`, `creator`, `title`, `url`)                                              |
+| **`ptr_records.csv`**                 | CSV        | Reverse DNS sweep mappings (`ip`, `hostname`, `source`)                                                                    |
+| **`whois.json`**                      | JSON       | Modern ICANN RDAP registration record                                                                                      |
+| **`m365.json`**                       | JSON       | Microsoft 365 / Entra ID tenant GUID, namespace type, and ADFS federation details                                          |
+| **`email_security.json`**             | JSON       | Inbound Email Security Gateway (SEG) classification and DMARC/SPF spoofing assessment                                      |
+| **`gateways.csv`**                    | CSV        | Tabular discovered perimeter gateways and VPN portals (`host`, `vendor`, `product`, `url`)                                 |
+| **`gateways.txt`**                    | Text       | Tab-separated list of identified perimeter remote access portals                                                           |
+| **`takeovers.csv`**                   | CSV        | Dangling CNAME subdomain takeover audit results (`subdomain`, `cname`, `provider`, `status`)                               |
+| **`takeovers.txt`**                   | Text       | Tab-separated identified takeover candidates                                                                               |
+| **`cloud_buckets.csv`**               | CSV        | Discovered cloud storage buckets across AWS, Azure, GCP with access status                                                 |
+| **`cloud_buckets.txt`**               | Text       | Tab-separated discovered cloud buckets and URLs                                                                            |
+| **`services.csv`**                    | CSV        | Tabular discovered network services and open ports (`ip`, `port`, `service`, `product`, `org`, `source`)                   |
+| **`services.txt`**                    | Text       | Tab-separated network services and port list (`ip:port\tservice\torg\tsource`)                                             |
+| **`services.json`**                   | JSON       | Structured network service and port discovery dataset                                                                      |
+| **`certificates.csv`**                | CSV        | Tabular live TLS certificates and Certificate Transparency history (`common_name`, `issuer`, `valid_to`, `status`, `sans`) |
+| **`certificates.txt`**                | Text       | Tab-separated certificate list (`common_name\tissuer\tvalid_to\tsource`)                                                   |
+| **`certificates.json`**               | JSON       | Full structured dataset of live TLS certificate and CT log records                                                         |
+| **`security_headers.csv`**            | CSV        | HTTP security header audit results with hygiene grades and defense scores                                                  |
+| **`security_headers.txt`**            | Text       | Tab-separated security header hygiene grades and defense scores                                                            |
+| **`username_profiles.csv`**           | CSV        | Verified social and developer profiles (`platform`, `url`, `status`)                                                       |
+| **`breaches.csv`**                    | CSV        | HaveIBeenPwned compromised accounts and exposed data classes                                                               |
+| **`source_status.json`**              | JSON       | Status, latency, and item counts for each data provider                                                                    |
 
 ---
 
@@ -227,7 +255,7 @@ Reports are saved in `recon_output/<mode>_<target>_<timestamp>/`:
 
 Configure optional API providers in `.env` or export environment variables:
 
-```bash
+```
 # Search APIs (for person search and document discovery)
 export SERPER_API_KEY="your-serper-key"  # Free 2,500 queries at serper.dev
 export BRAVE_API_KEY="your-brave-key"
