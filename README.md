@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/reconx-banner.png" alt="ReconX — Find the signal. Map the surface." width="100%">
+![ReconX - Find the signal. Map the surface.](./assets/reconx-banner.png)
 
 # RECONX
 
